@@ -10,16 +10,15 @@ export function OccasionSection({ onShopNow }) {
     offset: ['start end', 'end start'],
   });
 
-  const smooth = useSpring(scrollYProgress, { stiffness: 85, damping: 24 });
-  const pinkBagRotate = useTransform(smooth, [0, 0.5, 1], [-10, 0, 10]);
-  const pinkBagY = useTransform(smooth, [0, 1], [24, -24]);
+  const smooth = useSpring(scrollYProgress, { stiffness: 170, damping: 28, mass: 0.25 });
+  const pinkBagRotate = useTransform(smooth, [0, 0.5, 1], [-8, 0, 8]);
+  const pinkBagY = useTransform(smooth, [0, 1], [18, -18]);
 
   return (
     <section
       ref={sectionRef}
       className="relative z-10 overflow-hidden bg-[#7f2e3d] pt-16 pb-0 lg:py-0 lg:min-h-[620px] xl:min-h-[680px] flex items-center"
     >
-      {/* Subtle ambient glow behind bag */}
       <div
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
@@ -36,21 +35,21 @@ export function OccasionSection({ onShopNow }) {
         >
           <motion.img
             whileHover={{ scale: 1.03 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+            transition={{ type: 'spring', stiffness: 220, damping: 20 }}
             src={ASSETS.bagPink}
             alt="Markly Blush Studded Crescent Bag"
-            className="pointer-events-auto w-[680px] xl:w-[760px] max-w-none object-contain drop-shadow-[0_28px_48px_rgba(32,6,12,0.42)] select-none"
+            decoding="async"
+            className="pointer-events-auto w-[680px] xl:w-[760px] max-w-none object-contain select-none"
           />
         </motion.div>
       </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 px-5 sm:px-6 md:px-12 lg:grid-cols-12 lg:py-24">
-        {/* Right-half editorial copy matching uploaded design */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 lg:col-start-7"
         >
           <h2 className="font-display text-[1.5rem] sm:text-[1.9rem] lg:text-[2.35rem] xl:text-[2.6rem] font-semibold leading-[1.28] lg:leading-[1.18] tracking-[-0.025em] text-white">
@@ -58,7 +57,6 @@ export function OccasionSection({ onShopNow }) {
             companion for you, Markly has the perfect bag for every occasion.
           </h2>
 
-          {/* Indented sub-copy + Shop Now block on desktop */}
           <div className="mt-8 md:mt-12 lg:ml-36 xl:ml-44 max-w-[320px]">
             <p className="text-[12.5px] sm:text-[13px] leading-[1.68] text-white/85">
               Discover our current best-sellers and customer favorites. Each
@@ -81,7 +79,6 @@ export function OccasionSection({ onShopNow }) {
           </div>
         </motion.div>
 
-        {/* Mobile/tablet centered blush bag below copy */}
         <div className="lg:hidden relative flex items-end justify-center pt-2">
           <motion.div
             style={{ rotateZ: pinkBagRotate, y: pinkBagY }}
@@ -90,7 +87,8 @@ export function OccasionSection({ onShopNow }) {
             <img
               src={ASSETS.bagPink}
               alt="Markly Blush Studded Crescent Bag"
-              className="h-[300px] w-[300px] sm:h-[380px] sm:w-[380px] object-contain drop-shadow-[0_24px_40px_rgba(32,6,12,0.45)] select-none"
+              decoding="async"
+              className="h-[300px] w-[300px] sm:h-[380px] sm:w-[380px] object-contain select-none"
             />
           </motion.div>
         </div>

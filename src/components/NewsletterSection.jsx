@@ -13,9 +13,9 @@ export function NewsletterSection() {
     offset: ['start end', 'end start'],
   });
 
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
-  const bgY = useTransform(smooth, [0, 1], ['-8%', '8%']);
-  const bgScale = useTransform(smooth, [0, 0.5, 1], [1.12, 1.06, 1.12]);
+  const smooth = useSpring(scrollYProgress, { stiffness: 170, damping: 28, mass: 0.25 });
+  const bgY = useTransform(smooth, [0, 1], ['-6%', '6%']);
+  const bgScale = useTransform(smooth, [0, 0.5, 1], [1.1, 1.04, 1.1]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -92,7 +92,7 @@ export function NewsletterSection() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address..."
                 aria-label="Email address"
-                className="w-full flex-1 border border-white/25 bg-black/35 px-4 py-3 text-[13px] text-white placeholder:text-white/60 backdrop-blur-md transition-all duration-300 focus:border-white focus:bg-black/50 focus:shadow-[0_0_0_3px_rgba(255,255,255,0.12)] focus:outline-none"
+                className="w-full flex-1 border border-white/25 bg-black/45 px-4 py-3 text-[13px] text-white placeholder:text-white/60 transition-colors duration-300 focus:border-white focus:bg-black/60 focus:outline-none"
               />
               <motion.button
                 whileHover={{ scale: 1.03, y: -1 }}

@@ -71,9 +71,9 @@ export function Footer({ onOpenCart }) {
 
   return (
     <>
-      <footer className="relative z-10 bg-[#fdfdfd] pb-10 pt-16 md:pt-20">
+      <footer className="relative z-10 bg-[#fdfdfd] pt-10 pb-6 md:pt-12 md:pb-8">
         <div className="mx-auto max-w-[1260px] px-5 sm:px-6 md:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">
               <a
                 href="#home"
@@ -86,7 +86,7 @@ export function Footer({ onOpenCart }) {
               >
                 <MarklyLogo variant="dark" />
               </a>
-              <p className="mt-4 max-w-[300px] text-[12px] leading-[1.7] text-[#666666]">
+              <p className="mt-2.5 max-w-[290px] text-[12px] leading-[1.6] text-[#666666]">
                 We craft architectural, sustainably sourced bags designed for
                 everyday poise. Thoughtfully constructed with recycled textiles
                 and artisanal attention to detail.
@@ -94,13 +94,13 @@ export function Footer({ onOpenCart }) {
             </div>
 
             {/* 3 columns on row 1 + Legal below on mobile; 4 columns on sm/desktop */}
-            <div className="grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 sm:gap-x-6 lg:col-span-8 lg:pl-12">
+            <div className="grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-4 sm:gap-x-6 lg:col-span-8 lg:pl-12">
               {FOOTER_COLUMNS.map((col) => (
                 <div key={col.heading}>
                   <h4 className="font-display text-[12px] font-semibold text-[#111111]">
                     {col.heading}
                   </h4>
-                  <ul className="mt-3.5 space-y-2.5">
+                  <ul className="mt-2.5 space-y-1.5">
                     {col.links.map((item) => (
                       <li key={item.label}>
                         <a
@@ -118,7 +118,7 @@ export function Footer({ onOpenCart }) {
             </div>
           </div>
 
-          <div className="mt-12 md:mt-16 flex flex-col items-center justify-between gap-5 border-t border-black/8 pt-7 sm:flex-row">
+          <div className="mt-8 md:mt-10 flex flex-col items-center justify-between gap-3.5 border-t border-black/8 pt-5 sm:flex-row">
             <p className="order-2 sm:order-1 text-center sm:text-left text-[11.5px] text-[#777777]">
               © 2026 Markly Bags. All rights reserved.
             </p>

@@ -10,7 +10,7 @@ export function AdventureSection({ onShopNow }) {
     offset: ['start end', 'end start'],
   });
 
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const smooth = useSpring(scrollYProgress, { stiffness: 170, damping: 28, mass: 0.25 });
   const imgScale = useTransform(smooth, [0, 0.5, 1], [1.14, 1.04, 1]);
   const imgY = useTransform(smooth, [0, 1], [-16, 16]);
 

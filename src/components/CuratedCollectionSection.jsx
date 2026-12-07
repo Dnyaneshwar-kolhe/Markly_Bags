@@ -22,19 +22,19 @@ export function CuratedCollectionSection({ onAddToCart }) {
     offset: ['start end', 'end start'],
   });
 
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const smooth = useSpring(scrollYProgress, { stiffness: 170, damping: 28, mass: 0.25 });
   const scrollRotate = useTransform(smooth, [0, 0.5, 1], [-8, 0, 8]);
-  const scrollY = useTransform(smooth, [0, 1], [12, -12]);
+  const scrollY = useTransform(smooth, [0, 1], [10, -10]);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const hoverRotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [10, -10]), {
+  const hoverRotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [8, -8]), {
     stiffness: 180,
-    damping: 20,
+    damping: 22,
   });
-  const hoverRotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-14, 14]), {
+  const hoverRotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-10, 10]), {
     stiffness: 180,
-    damping: 20,
+    damping: 22,
   });
 
   const handleMove = (e) => {
@@ -68,10 +68,10 @@ export function CuratedCollectionSection({ onAddToCart }) {
     >
       <div className="mx-auto max-w-[1260px] px-5 sm:px-6 md:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="text-center"
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#777777]">
@@ -87,13 +87,16 @@ export function CuratedCollectionSection({ onAddToCart }) {
           onPointerLeave={handleLeave}
           className="perspective-stage group relative mx-auto mt-8 md:mt-10 flex min-h-[300px] sm:min-h-[360px] md:min-h-[420px] w-full max-w-[540px] items-center justify-center rounded-3xl border border-black/[0.05] bg-gradient-to-b from-[#fafafa] to-[#f3f2f0]/75 p-6 shadow-[0_14px_44px_rgba(0,0,0,0.03)] transition-[box-shadow,border-color] duration-500 hover:border-black/[0.11] hover:shadow-[0_26px_64px_rgba(0,0,0,0.08)]"
         >
+          {/* Radial gradient ambient tint (zero blur filter cost) */}
           <motion.div
             key={`halo-${activeBag.id}`}
-            initial={{ opacity: 0, scale: 0.78 }}
+            initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 0.16, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="pointer-events-none absolute h-60 w-60 rounded-full blur-3xl transition-transform duration-700 group-hover:scale-110"
-            style={{ backgroundColor: activeBag.colorHex }}
+            transition={{ duration: 0.5 }}
+            className="pointer-events-none absolute h-80 w-80 rounded-full"
+            style={{
+              background: `radial-gradient(circle, ${activeBag.colorHex} 0%, transparent 70%)`,
+            }}
           />
 
           <motion.div
@@ -113,9 +116,9 @@ export function CuratedCollectionSection({ onAddToCart }) {
                   custom={direction}
                   initial={{
                     opacity: 0,
-                    scale: 0.85,
-                    rotateY: direction * 45,
-                    rotateZ: direction * 10,
+                    scale: 0.88,
+                    rotateY: direction * 36,
+                    rotateZ: direction * 8,
                   }}
                   animate={{
                     opacity: 1,
@@ -125,24 +128,28 @@ export function CuratedCollectionSection({ onAddToCart }) {
                   }}
                   exit={{
                     opacity: 0,
-                    scale: 0.85,
-                    rotateY: direction * -45,
-                    rotateZ: direction * -10,
+                    scale: 0.88,
+                    rotateY: direction * -36,
+                    rotateZ: direction * -8,
                   }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="preserve-3d relative mx-auto flex items-center justify-center"
                 >
                   <motion.img
-                    whileHover={{ scale: 1.07, y: -8 }}
-                    transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+                    whileHover={{ scale: 1.07, y: -6 }}
+                    transition={{ type: 'spring', stiffness: 240, damping: 20 }}
                     src={activeBag.image}
                     alt={activeBag.name}
-                    className="mx-auto h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] md:h-[375px] md:w-[375px] object-contain drop-shadow-[0_26px_38px_rgba(17,17,17,0.16)] select-none"
+                    decoding="async"
+                    className="mx-auto h-[260px] w-[260px] sm:h-[320px] sm:w-[320px] md:h-[375px] md:w-[375px] object-contain select-none"
                   />
                 </motion.div>
               </AnimatePresence>
             </motion.div>
           </motion.div>
+
+          {/* Static gradient shadow underneath */}
+          <div className="pointer-events-none absolute bottom-7 left-1/2 h-6 w-56 -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.16)_0%,transparent_72%)] transition-transform duration-500 group-hover:scale-90" />
         </div>
 
         <div className="mt-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -153,7 +160,7 @@ export function CuratedCollectionSection({ onAddToCart }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.25 }}
               >
                 <p className="text-[13px] leading-[1.7] text-[#666666]">
                   {activeBag.description}

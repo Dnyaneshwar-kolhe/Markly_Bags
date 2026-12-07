@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import Lenis from 'lenis';
+import { useState } from 'react';
 import {
   MotionConfig,
   motion,
@@ -28,31 +27,10 @@ export function App() {
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
+    stiffness: 200,
+    damping: 32,
     restDelta: 0.001,
   });
-
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    let rafId = 0;
-    const raf = (time) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, []);
 
   const handleAddToCart = (product) => {
     setCartItems((prev) => {
@@ -160,4 +138,3 @@ export function App() {
 }
 
 export default App;
-

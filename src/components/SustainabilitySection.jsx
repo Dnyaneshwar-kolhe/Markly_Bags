@@ -16,20 +16,19 @@ export function SustainabilitySection() {
     offset: ['start end', 'end start'],
   });
 
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
-  const bagRotate = useTransform(smooth, [0, 0.5, 1], [-10, 0, 12]);
-  const bagRotateY = useTransform(smooth, [0, 0.5, 1], [-16, 0, 16]);
-  const bagY = useTransform(smooth, [0, 1], [12, -12]);
+  const smooth = useSpring(scrollYProgress, { stiffness: 170, damping: 28, mass: 0.25 });
+  const bagRotate = useTransform(smooth, [0, 0.5, 1], [-8, 0, 10]);
+  const bagY = useTransform(smooth, [0, 1], [10, -10]);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const hoverRotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [10, -10]), {
+  const hoverRotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [8, -8]), {
     stiffness: 180,
-    damping: 20,
+    damping: 22,
   });
-  const hoverRotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-12, 12]), {
+  const hoverRotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-10, 10]), {
     stiffness: 180,
-    damping: 20,
+    damping: 22,
   });
 
   const handleMove = (e) => {
@@ -51,10 +50,10 @@ export function SustainabilitySection() {
     >
       <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-center gap-10 px-5 sm:px-6 md:px-12 lg:grid-cols-12 lg:gap-16">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 lg:pr-6"
         >
           <div className="mb-4 inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#666666]">
@@ -76,10 +75,10 @@ export function SustainabilitySection() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6"
         >
           <div
@@ -89,9 +88,6 @@ export function SustainabilitySection() {
           >
             <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/55 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full" />
 
-            <div className="pointer-events-none absolute inset-12 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.9)_0%,transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-            {/* Layer 1: Pointer 3D tilt */}
             <motion.div
               style={{
                 rotateX: hoverRotateX,
@@ -99,25 +95,26 @@ export function SustainabilitySection() {
               }}
               className="preserve-3d relative flex h-full w-full items-center justify-center"
             >
-              {/* Layer 2: Scroll-linked rotation & Y parallax */}
               <motion.div
                 style={{
                   rotateZ: bagRotate,
-                  rotateY: bagRotateY,
                   y: bagY,
                 }}
-                className="preserve-3d relative flex h-full w-full items-center justify-center will-change-transform"
+                className="relative flex h-full w-full items-center justify-center will-change-transform"
               >
-                {/* Layer 3: Hover scale & lift (completely isolated from scroll Y) */}
                 <motion.img
-                  whileHover={{ scale: 1.07, y: -8 }}
-                  transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+                  whileHover={{ scale: 1.07, y: -6 }}
+                  transition={{ type: 'spring', stiffness: 240, damping: 20 }}
                   src={ASSETS.bagBlack}
                   alt="Markly Obsidian Wave Crescent Bag"
-                  className="h-[78%] w-[78%] object-contain drop-shadow-[0_24px_34px_rgba(0,0,0,0.16)] select-none"
+                  decoding="async"
+                  className="h-[78%] w-[78%] object-contain select-none"
                 />
               </motion.div>
             </motion.div>
+
+            {/* Static gradient floor shadow (zero GPU blur cost) */}
+            <div className="pointer-events-none absolute bottom-10 left-1/2 h-6 w-52 -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.16)_0%,transparent_72%)] transition-transform duration-500 group-hover:scale-90" />
           </div>
         </motion.div>
       </div>

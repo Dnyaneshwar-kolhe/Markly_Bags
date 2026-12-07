@@ -128,25 +128,15 @@ export function WhyChooseSection() {
                   className="snap-start flex"
                 >
                   {/* Inner card handles pure CSS hover lift & border shadow */}
-                  <div className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-6 sm:p-7 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.03)] transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-black/[0.14] hover:shadow-[0_22px_48px_rgba(0,0,0,0.09)]">
+                  <div className="group relative flex w-full flex-col items-center text-center md:items-start md:text-left justify-between overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-6 sm:p-7 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.03)] transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-black/[0.14] hover:shadow-[0_22px_48px_rgba(0,0,0,0.09)]">
                     <span className="pointer-events-none absolute top-0 right-0 left-0 h-[2px] origin-left scale-x-0 bg-[#50210d] transition-transform duration-500 ease-out group-hover:scale-x-100" />
 
-                    <div className="mb-8 md:mb-10 flex h-28 w-28 items-center justify-center rounded-2xl bg-[#f7f5f3] p-4 transition-colors duration-500 group-hover:bg-[#50210d]/[0.06]">
-                      {/* Separate float wrapper from hover scale/rotate */}
-                      <motion.div
-                        animate={{ y: [0, -4, 0] }}
-                        transition={{
-                          duration: 4.5 + idx * 0.6,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                        }}
-                      >
-                        <img
-                          src={card.image}
-                          alt={card.title}
-                          className="h-20 w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3 select-none"
-                        />
-                      </motion.div>
+                    <div className="mx-auto md:mx-0 mb-6 md:mb-10 flex h-28 w-28 items-center justify-center rounded-2xl bg-[#f7f5f3] p-4 transition-colors duration-500 group-hover:bg-[#50210d]/[0.06]">
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="h-20 w-20 object-contain transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3 select-none"
+                      />
                     </div>
 
                     <div>
