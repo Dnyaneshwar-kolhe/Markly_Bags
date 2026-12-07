@@ -1,0 +1,114 @@
+import { motion } from 'motion/react';
+import { FOOTER_COLUMNS } from '../data/marklyData';
+import { MarklyLogo } from './MarklyLogo';
+
+export function Footer() {
+  const socialLinks = [
+    {
+      label: 'Facebook',
+      icon: (
+        <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z" />
+      ),
+    },
+    {
+      label: 'X',
+      icon: (
+        <path d="M18.244 2.25H21.552L14.325 10.51L22.827 21.75H16.17L10.956 14.933L4.99 21.75H1.68L9.41 12.915L1.254 2.25H8.08L12.793 8.481L18.244 2.25ZM17.083 19.77H18.916L7.084 4.126H5.117L17.083 19.77Z" />
+      ),
+    },
+    {
+      label: 'Instagram',
+      icon: (
+        <path d="M7.5 2H16.5C19.5376 2 22 4.46243 22 7.5V16.5C22 19.5376 19.5376 22 16.5 22H7.5C4.46243 22 2 19.5376 2 16.5V7.5C2 4.46243 4.46243 2 7.5 2ZM7.6 4C5.61177 4 4 5.61177 4 7.6V16.4C4 18.3882 5.61177 20 7.6 20H16.4C18.3882 20 20 18.3882 20 16.4V7.6C20 5.61177 18.3882 4 16.4 4H7.6ZM17.25 5.5C17.9404 5.5 18.5 6.05964 18.5 6.75C18.5 7.44036 17.9404 8 17.25 8C16.5596 8 16 7.44036 16 6.75C16 6.05964 16.5596 5.5 17.25 5.5ZM12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z" />
+      ),
+    },
+    {
+      label: 'LinkedIn',
+      icon: (
+        <path d="M6.94 5C6.93974 5.53043 6.72877 6.03904 6.35351 6.41394C5.97825 6.78883 5.46943 6.9993 4.939 6.999C4.40857 6.99874 3.89996 6.78777 3.52506 6.41251C3.15017 6.03725 2.9397 5.52843 2.94 4.998C2.94026 4.46757 3.15123 3.95896 3.52649 3.58406C3.90175 3.20917 4.41057 2.9987 4.941 2.999C5.47143 2.99926 5.98004 3.21023 6.35494 3.58549C6.72983 3.96075 6.9403 4.46957 6.94 5ZM7 8.48H3V21H7V8.48ZM13.32 8.48H9.34V21H13.28V14.43C13.28 10.77 18.05 10.43 18.05 14.43V21H22V13.07C22 6.9 14.94 7.13 13.28 10.16L13.32 8.48Z" />
+      ),
+    },
+    {
+      label: 'YouTube',
+      icon: (
+        <path d="M21.543 6.498C22 8.28 22 12 22 12C22 12 22 15.72 21.543 17.502C21.289 18.487 20.546 19.262 19.605 19.524C17.896 20 12 20 12 20C12 20 6.107 20 4.395 19.524C3.45 19.258 2.708 18.484 2.457 17.502C2 15.72 2 12 2 12C2 12 2 8.28 2.457 6.498C2.711 5.513 3.454 4.738 4.395 4.476C6.107 4 12 4 12 4C12 4 17.896 4 19.605 4.476C20.55 4.742 21.292 5.516 21.543 6.498ZM10 15.5L16 12L10 8.5V15.5Z" />
+      ),
+    },
+  ];
+
+  return (
+    <footer className="relative z-10 bg-[#fdfdfd] pb-10 pt-16 md:pt-20">
+      <div className="mx-auto max-w-[1260px] px-5 sm:px-6 md:px-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <MarklyLogo variant="dark" />
+            <p className="mt-4 max-w-[300px] text-[12px] leading-[1.7] text-[#666666]">
+              We craft architectural, sustainably sourced bags designed for
+              everyday poise. Thoughtfully constructed with recycled textiles
+              and artisanal attention to detail.
+            </p>
+          </div>
+
+          {/* 3 columns on row 1 + Legal below on mobile; 4 columns on sm/desktop */}
+          <div className="grid grid-cols-3 gap-x-6 gap-y-8 sm:grid-cols-4 lg:col-span-8 lg:pl-12">
+            {FOOTER_COLUMNS.map((col) => (
+              <div key={col.heading}>
+                <h4 className="font-display text-[12px] font-semibold text-[#111111]">
+                  {col.heading}
+                </h4>
+                <ul className="mt-3.5 space-y-2.5">
+                  {col.links.map((item) => (
+                    <li key={item}>
+                      <a
+                        href="#collections"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          document
+                            .querySelector('#collections')
+                            ?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="text-[12px] text-[#666666] transition-colors hover:text-[#111111]"
+                      >
+                        {item}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-12 md:mt-16 flex flex-col items-center justify-between gap-5 border-t border-black/8 pt-7 sm:flex-row">
+          <p className="order-2 sm:order-1 text-center sm:text-left text-[11.5px] text-[#777777]">
+            © 2026 Markly Bags. All rights reserved.
+          </p>
+
+          <div className="order-1 sm:order-2 flex items-center gap-2.5">
+            {socialLinks.map((social) => (
+              <motion.a
+                key={social.label}
+                href="#home"
+                aria-label={social.label}
+                whileHover={{ y: -2, scale: 1.08 }}
+                whileTap={{ scale: 0.94 }}
+                onClick={(e) => e.preventDefault()}
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111111] text-white transition-colors hover:bg-[#50210d]"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  {social.icon}
+                </svg>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
