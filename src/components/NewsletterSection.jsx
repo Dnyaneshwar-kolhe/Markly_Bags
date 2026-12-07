@@ -34,10 +34,9 @@ export function NewsletterSection() {
         style={{ y: bgY, scale: bgScale }}
         src={ASSETS.newsletterBg}
         alt="Markly leather satchel editorial"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[28%_center] md:object-center will-change-transform"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[35%_center] md:object-center will-change-transform"
       />
 
-      {/* Mobile vertical scrim + Desktop horizontal scrim */}
       <div
         className="pointer-events-none absolute inset-0 lg:hidden"
         style={{
@@ -61,11 +60,11 @@ export function NewsletterSection() {
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 lg:col-start-7"
         >
-          <h2 className="font-display text-[clamp(1.65rem,3vw,2.55rem)] font-semibold leading-[1.18] tracking-[-0.028em] text-white">
+          <h2 className="font-display text-[1.5rem] sm:text-[1.95rem] lg:text-[2.5rem] font-semibold leading-[1.28] md:leading-[1.18] tracking-[-0.025em] text-white">
             Join the Markly Community — Subscribe to Our Newsletter
           </h2>
 
-          <p className="mt-4 max-w-[440px] text-[13px] leading-[1.65] text-white/85">
+          <p className="mt-4 max-w-[440px] text-[13.5px] leading-[1.7] text-white/85">
             Receive first access to limited seasonal drops, sustainable
             material stories, and private invitations from our studio.
           </p>
@@ -93,15 +92,16 @@ export function NewsletterSection() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address..."
                 aria-label="Email address"
-                className="w-full flex-1 border border-white/25 bg-black/35 px-4 py-3 text-[13px] text-white placeholder:text-white/60 backdrop-blur-md transition-colors focus:border-white focus:outline-none"
+                className="w-full flex-1 border border-white/25 bg-black/35 px-4 py-3 text-[13px] text-white placeholder:text-white/60 backdrop-blur-md transition-all duration-300 focus:border-white focus:bg-black/50 focus:shadow-[0_0_0_3px_rgba(255,255,255,0.12)] focus:outline-none"
               />
               <motion.button
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.03, y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 type="submit"
-                className="w-full sm:w-auto cursor-pointer bg-white px-7 py-3 text-[12.5px] font-semibold tracking-[0.02em] text-[#111111] transition-colors hover:bg-white/90"
+                className="group relative w-full sm:w-auto cursor-pointer overflow-hidden bg-white px-7 py-3 text-[12.5px] font-semibold tracking-[0.02em] text-[#111111] shadow-[0_10px_28px_rgba(0,0,0,0.2)] transition-[background-color,box-shadow] duration-300 hover:bg-white/95 hover:shadow-[0_16px_36px_rgba(0,0,0,0.32)]"
               >
-                Subscribe
+                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#50210d]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <span className="relative">Subscribe</span>
               </motion.button>
             </form>
           )}

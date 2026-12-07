@@ -29,13 +29,13 @@ export function HeroSection({ onShopNow }) {
   const bagRotateZ = useTransform(smoothProgress, [0, 0.72, 1], [0, 360, 405]);
   const bagRotateY = useTransform(smoothProgress, [0, 0.2, 0.45, 0.7, 1], [0, 26, -24, 22, 0]);
   const bagRotateX = useTransform(smoothProgress, [0, 0.32, 0.68, 1], [0, 12, -10, 4]);
-  const bagScale = useTransform(smoothProgress, [0, 0.36, 0.72, 1], [1, 1.12, 1.03, 0.86]);
+  const bagScale = useTransform(smoothProgress, [0, 0.36, 0.72, 1], [1, 1.13, 1.03, 0.86]);
   const bagY = useTransform(smoothProgress, [0, 0.4, 0.82, 1], [0, -10, 16, 72]);
 
-  const spotlightScale = useTransform(smoothProgress, [0, 0.45, 1], [1, 1.24, 0.9]);
-  const spotlightOpacity = useTransform(smoothProgress, [0, 0.45, 1], [0.72, 0.95, 0.4]);
+  const spotlightScale = useTransform(smoothProgress, [0, 0.45, 1], [1, 1.28, 0.9]);
+  const spotlightOpacity = useTransform(smoothProgress, [0, 0.45, 1], [0.75, 0.98, 0.4]);
   const shadowScaleX = useTransform(smoothProgress, [0, 0.25, 0.5, 0.75, 1], [1, 0.72, 1.06, 0.74, 0.82]);
-  const sheenRotate = useTransform(smoothProgress, [0, 1], [0, 240]);
+  const sheenRotate = useTransform(smoothProgress, [0, 1], [0, 280]);
 
   const overlayY = useTransform(smoothProgress, [0, 0.35], [0, -64]);
   const overlayOpacity = useTransform(smoothProgress, [0, 0.24, 0.38], [1, 0.35, 0]);
@@ -86,13 +86,13 @@ export function HeroSection({ onShopNow }) {
 
         <motion.div
           style={{ scale: spotlightScale, opacity: spotlightOpacity }}
-          className="pointer-events-none absolute left-1/2 top-[44%] md:top-1/2 h-[360px] w-[360px] sm:h-[460px] sm:w-[460px] md:h-[540px] md:w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(218,123,82,0.34)_0%,rgba(130,54,23,0.14)_45%,transparent_72%)] blur-2xl"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] sm:h-[440px] sm:w-[440px] md:h-[520px] md:w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(218,123,82,0.38)_0%,rgba(130,54,23,0.16)_45%,transparent_72%)] blur-2xl"
         />
 
         <div className="h-14 md:h-20 shrink-0" />
 
         {/* Center Stage */}
-        <div className="perspective-stage relative flex flex-1 items-center justify-center px-4 sm:px-6">
+        <div className="perspective-stage relative flex flex-1 items-center justify-center px-5 sm:px-6">
           <motion.div
             initial={{ opacity: 0, scale: 0.88, y: 36, rotateZ: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0, rotateZ: 0 }}
@@ -103,7 +103,7 @@ export function HeroSection({ onShopNow }) {
               rotateX: tiltX,
               rotateY: tiltY,
             }}
-            className="preserve-3d relative z-10 -mt-20 sm:-mt-16 md:mt-0 flex items-center justify-center"
+            className="preserve-3d relative z-10 -mt-12 sm:-mt-10 md:mt-0 flex items-center justify-center"
           >
             <motion.div
               animate={{ y: [0, -8, 0] }}
@@ -117,28 +117,28 @@ export function HeroSection({ onShopNow }) {
             >
               <motion.div
                 style={{ rotate: sheenRotate }}
-                className="pointer-events-none absolute inset-6 rounded-full border border-white/10 opacity-45"
+                className="pointer-events-none absolute inset-4 rounded-full border border-t-white/25 border-r-transparent border-b-white/10 border-l-transparent opacity-55"
               />
 
               <img
                 src={ASSETS.heroBagTerracotta}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute h-[290px] w-[290px] sm:h-[390px] sm:w-[390px] md:h-[500px] md:w-[500px] lg:h-[540px] lg:w-[540px] object-contain opacity-30 brightness-50 select-none"
+                className="pointer-events-none absolute h-[300px] w-[300px] sm:h-[370px] sm:w-[370px] md:h-[440px] md:w-[440px] lg:h-[480px] lg:w-[480px] object-contain opacity-30 brightness-50 select-none"
                 style={{ transform: 'translateZ(-10px)' }}
               />
               <img
                 src={ASSETS.heroBagTerracotta}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute h-[290px] w-[290px] sm:h-[390px] sm:w-[390px] md:h-[500px] md:w-[500px] lg:h-[540px] lg:w-[540px] object-contain opacity-45 brightness-75 select-none"
+                className="pointer-events-none absolute h-[300px] w-[300px] sm:h-[370px] sm:w-[370px] md:h-[440px] md:w-[440px] lg:h-[480px] lg:w-[480px] object-contain opacity-45 brightness-75 select-none"
                 style={{ transform: 'translateZ(-5px)' }}
               />
 
               <img
                 src={ASSETS.heroBagTerracotta}
                 alt="Markly Terracotta Quilted Crescent Bag"
-                className="relative h-[290px] w-[290px] sm:h-[390px] sm:w-[390px] md:h-[500px] md:w-[500px] lg:h-[540px] lg:w-[540px] object-contain drop-shadow-[0_32px_48px_rgba(18,5,1,0.58)] select-none"
+                className="relative h-[300px] w-[300px] sm:h-[370px] sm:w-[370px] md:h-[440px] md:w-[440px] lg:h-[480px] lg:w-[480px] object-contain drop-shadow-[0_32px_48px_rgba(18,5,1,0.58)] select-none"
                 style={{ transform: 'translateZ(6px)' }}
               />
             </motion.div>
@@ -149,21 +149,21 @@ export function HeroSection({ onShopNow }) {
             />
           </motion.div>
 
-          {/* Overlaid Typography & CTA: sits lower over bottom curve on mobile, centered on md+ */}
+          {/* Overlaid Typography & CTA */}
           <motion.div
             style={{
               y: overlayY,
               opacity: overlayOpacity,
               scale: overlayScale,
             }}
-            className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-end pb-10 sm:pb-12 md:justify-center md:pb-0 md:pt-14 px-5 sm:px-6 text-center"
+            className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-end pb-8 sm:pb-12 md:justify-center md:pb-0 md:pt-14 px-5 sm:px-6 text-center"
           >
             <div className="overflow-hidden">
               <motion.h1
                 initial={{ y: '100%', opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-[clamp(2.5rem,11vw,6.4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-white drop-shadow-[0_8px_28px_rgba(30,10,2,0.45)]"
+                className="font-display text-[clamp(2.35rem,10vw,6.2rem)] font-bold leading-[1.06] tracking-[-0.035em] text-white drop-shadow-[0_8px_28px_rgba(30,10,2,0.45)]"
               >
                 Markly Bags
               </motion.h1>
@@ -173,7 +173,7 @@ export function HeroSection({ onShopNow }) {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.85, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-3.5 md:mt-4 max-w-[330px] sm:max-w-[430px] text-[12px] sm:text-[13px] md:text-[13.5px] font-normal leading-[1.6] text-white/88 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+              className="mt-3.5 md:mt-4 max-w-[330px] sm:max-w-[430px] text-[12.5px] sm:text-[13px] md:text-[13.5px] font-normal leading-[1.68] text-white/88 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
             >
               Discover bags that elevate your style and simplify your life. From
               timeless classics to modern essentials, find the perfect companion
@@ -189,16 +189,18 @@ export function HeroSection({ onShopNow }) {
               <motion.button
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 22 }}
                 onClick={onShopNow}
-                className="cursor-pointer bg-white px-7 py-3 text-[12.5px] font-semibold tracking-[0.02em] text-[#111111] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-shadow hover:shadow-[0_16px_36px_rgba(0,0,0,0.38)]"
+                className="group relative cursor-pointer overflow-hidden bg-white px-7 py-3 text-[12.5px] font-semibold tracking-[0.02em] text-[#111111] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(0,0,0,0.42)]"
               >
-                Shop Now
+                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#50210d]/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <span className="relative">Shop Now</span>
               </motion.button>
             </motion.div>
           </motion.div>
         </div>
 
-        {/* Bottom Hero Meta Row: centered Scroll on mobile, split left/right on md+ */}
+        {/* Bottom Hero Meta Row */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

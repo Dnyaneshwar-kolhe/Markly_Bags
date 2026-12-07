@@ -8,27 +8,28 @@ export function LatestTrendsSection() {
 
   return (
     <>
-      <section id="trends" className="relative z-10 bg-white pb-24 pt-6 md:pb-32">
-        <div className="mx-auto max-w-[1260px] px-6 md:px-12">
+      <section id="trends" className="relative z-10 bg-white pb-20 pt-6 md:pb-32">
+        <div className="mx-auto max-w-[1260px] px-5 sm:px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-10"
+            className="mb-8 md:mb-10"
           >
             <div className="mb-2 flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
               <span className="h-1.5 w-1.5 rounded-full bg-black/25" />
             </div>
-            <h2 className="font-display text-[clamp(1.75rem,3vw,2.45rem)] font-semibold tracking-[-0.028em] text-[#111111]">
+            <h2 className="font-display text-[1.55rem] sm:text-[2rem] lg:text-[2.45rem] font-semibold leading-[1.24] tracking-[-0.025em] text-[#111111]">
               The Latest Trends
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-7">
             {TREND_ARTICLES.map((article, idx) => (
-              <motion.article
+              /* Outer motion wrapper handles scroll-in reveal cleanly without hover conflict */
+              <motion.div
                 key={article.id}
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -38,38 +39,46 @@ export function LatestTrendsSection() {
                   delay: idx * 0.12,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                onClick={() => setSelectedArticle(article)}
-                className="group cursor-pointer"
               >
-                <div className="relative aspect-[427/410] w-full overflow-hidden bg-[#f2f2f2]">
-                  <img
-                    src={article.image}
-                    alt={article.title}
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                </div>
-
-                <h3 className="mt-4 font-display text-[15.5px] font-semibold tracking-[-0.015em] text-[#111111] transition-colors group-hover:text-[#50210d]">
-                  {article.title}
-                </h3>
-
-                <p className="mt-2 text-[12.5px] leading-[1.6] text-[#666666]">
-                  {article.excerpt}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedArticle(article);
-                  }}
-                  className="mt-3 inline-flex cursor-pointer items-center gap-1 text-[12px] font-semibold text-[#111111] underline underline-offset-4 transition-colors group-hover:text-[#50210d]"
+                <article
+                  onClick={() => setSelectedArticle(article)}
+                  className="group cursor-pointer rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_6px_24px_rgba(0,0,0,0.03)] transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-2 hover:border-black/[0.14] hover:shadow-[0_24px_54px_rgba(0,0,0,0.10)]"
                 >
-                  <span>Read More</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
-              </motion.article>
+                  <div className="relative aspect-square md:aspect-[427/410] w-full overflow-hidden rounded-xl bg-[#f2f2f2]">
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                    <span className="pointer-events-none absolute right-3 bottom-3 flex h-8 w-8 translate-y-2 items-center justify-center rounded-full bg-white text-[#111111] opacity-0 shadow-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
+
+                  <div className="px-1 pt-4 pb-1">
+                    <h3 className="font-display text-[15.5px] font-semibold leading-[1.35] tracking-[-0.015em] text-[#111111] transition-colors duration-300 group-hover:text-[#50210d]">
+                      {article.title}
+                    </h3>
+
+                    <p className="mt-2 text-[12.5px] leading-[1.68] text-[#666666]">
+                      {article.excerpt}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedArticle(article);
+                      }}
+                      className="mt-3.5 inline-flex cursor-pointer items-center gap-1 text-[12px] font-semibold text-[#111111] underline underline-offset-4 transition-colors duration-300 group-hover:text-[#50210d]"
+                    >
+                      <span>Read More</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    </button>
+                  </div>
+                </article>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -130,4 +139,3 @@ export function LatestTrendsSection() {
     </>
   );
 }
-
