@@ -128,7 +128,7 @@ export function App() {
           <NewsletterSection />
         </main>
 
-        <Footer />
+        <Footer onOpenCart={() => setCartOpen(true)} />
 
         <CartDrawer
           open={cartOpen}

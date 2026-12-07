@@ -183,19 +183,144 @@ export const TREND_ARTICLES = [
 export const FOOTER_COLUMNS = [
   {
     heading: 'Company',
-    links: ['About', 'Blogs', 'Sustainability', 'Careers', 'Contact'],
+    links: [
+      { label: 'About', href: '#home' },
+      { label: 'Blogs', href: '#trends' },
+      { label: 'Sustainability', href: '#sustainability' },
+      {
+        label: 'Careers',
+        href: '#careers',
+        modal: {
+          eyebrow: 'Join Our Atelier',
+          title: 'Careers at Markly',
+          body: [
+            'We are a small team of textile researchers, pattern makers, and digital storytellers building timeless carry goods with minimal environmental impact.',
+            'Current openings include Textile Sourcing Specialist (Milan / Remote), Senior Pattern Maker, and Retail Experience Lead. Write to studio@marklybags.com with your portfolio.',
+          ],
+        },
+      },
+      { label: 'Contact', href: '#newsletter' },
+    ],
   },
   {
     heading: 'Products',
-    links: ['New Arrivals', 'Best Sellers', 'Curated Sets', 'Gift Cards', 'Materials'],
+    links: [
+      { label: 'New Arrivals', href: '#collections' },
+      { label: 'Best Sellers', href: '#collections' },
+      { label: 'Curated Sets', href: '#collections' },
+      {
+        label: 'Gift Cards',
+        href: '#gift-cards',
+        modal: {
+          eyebrow: 'Signature Gifting',
+          title: 'Markly Digital & Keepsake Gift Cards',
+          body: [
+            'Share effortless versatility with a Markly Gift Card—available in digital delivery or embossed keepsake card boxed with organic cotton ribbon.',
+            'Gift balances never expire and apply across all seasonal crescent editions and limited drops.',
+          ],
+        },
+      },
+      { label: 'Materials', href: '#adventure' },
+    ],
   },
   {
     heading: 'Support',
-    links: ['Orders', 'Shipping Info', 'Returns', 'F.A.Q.', 'Care Guide'],
+    links: [
+      { label: 'Orders', href: '#orders', action: 'cart' },
+      {
+        label: 'Shipping Info',
+        href: '#shipping',
+        modal: {
+          eyebrow: 'Worldwide Delivery',
+          title: 'Shipping Information',
+          body: [
+            'All orders dispatch within 24–48 business hours in 100% plastic-free, FSC-certified keepsake packaging.',
+            'Complimentary express carbon-neutral shipping is included on orders over $250 across North America, Europe, and Asia-Pacific.',
+          ],
+        },
+      },
+      {
+        label: 'Returns',
+        href: '#returns',
+        modal: {
+          eyebrow: 'Atelier Promise',
+          title: '30-Day Returns & Exchanges',
+          body: [
+            'If your Markly piece is not quite right, return or exchange it unworn within 30 days of delivery in its original dust bag and box.',
+            'Prepaid return labels are provided for seamless exchanges across colors and silhouettes.',
+          ],
+        },
+      },
+      {
+        label: 'F.A.Q.',
+        href: '#faq',
+        modal: {
+          eyebrow: 'Common Questions',
+          title: 'Frequently Asked Questions',
+          body: [
+            'Are Markly bags water-resistant? Yes—our tightly woven satin-twill exteriors are finished with a PFC-free water-repellent shield.',
+            'What fits inside the Crescent? Easily holds any flagship phone, compact wallet, keys, sunglasses, and daily essentials.',
+          ],
+        },
+      },
+      {
+        label: 'Care Guide',
+        href: '#care-guide',
+        modal: {
+          eyebrow: 'Longevity',
+          title: 'Bag Care & Storage',
+          body: [
+            'Spot-clean gently using a damp soft microfiber cloth and mild pH-neutral soap. Avoid machine washing or direct heat drying.',
+            'Between wears, store your bag upright inside its organic cotton dust bag stuffed lightly with acid-free tissue to preserve its crescent curve.',
+          ],
+        },
+      },
+    ],
   },
   {
     heading: 'Legal',
-    links: ['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'Sitemap'],
+    links: [
+      {
+        label: 'Privacy Policy',
+        href: '#privacy',
+        modal: {
+          eyebrow: 'Legal',
+          title: 'Privacy Policy',
+          body: [
+            'Markly Bags respects your privacy and collects only the details required to fulfill orders and deliver requested studio updates.',
+            'We never sell personal data to third parties. You can update or delete your preferences anytime at privacy@marklybags.com.',
+          ],
+        },
+      },
+      {
+        label: 'Terms of Service',
+        href: '#terms',
+        modal: {
+          eyebrow: 'Legal',
+          title: 'Terms of Service',
+          body: [
+            'By browsing or purchasing from Markly Bags, you agree to our transparent terms covering product craftsmanship, pricing, and regional consumer protections.',
+            'All designs, quilted motifs, and brand marks remain the exclusive intellectual property of Markly Bags.',
+          ],
+        },
+      },
+      {
+        label: 'Cookie Policy',
+        href: '#cookies',
+        modal: {
+          eyebrow: 'Legal',
+          title: 'Cookie Policy',
+          body: [
+            'Essential cookies preserve your shopping bag items and smooth navigation preferences without invasive cross-site ad tracking.',
+          ],
+        },
+      },
+      {
+        label: 'Sitemap',
+        href: '#sitemap',
+        isSitemap: true,
+      },
+    ],
   },
 ];
 

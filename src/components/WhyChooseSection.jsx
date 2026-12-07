@@ -44,7 +44,10 @@ export function WhyChooseSection() {
   );
 
   return (
-    <section className="relative z-10 overflow-hidden bg-[#f5f5f5] py-16 md:py-28">
+    <section
+      id="why-choose"
+      className="relative z-10 overflow-hidden bg-[#f5f5f5] py-16 md:py-28"
+    >
       <div className="mx-auto max-w-[1260px] px-5 sm:px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
